@@ -17,7 +17,7 @@
   --dsc-line:#c9d8ea;
   --dsc-panel:transparent;
   --dsc-active:#9fc7ff;
-  --dsc-arrow:#ffffff;
+  --dsc-arrow:#9fc7ff;
   --dsc-radius:10px;
   box-sizing:border-box;
   max-width:1160px;          /* 和页面其他模块对齐 */
@@ -85,7 +85,7 @@
   width:0;height:0;
   border-left:8px solid transparent;
   border-right:8px solid transparent;
-  border-top:9px solid var(--dsc-arrow,#ffffff);
+  border-top:9px solid var(--dsc-arrow,#9fc7ff);
   filter:drop-shadow(0 1px 1px rgba(15,41,77,.22));
 }
 
@@ -380,7 +380,7 @@ const DEFAULT_SECTION = {
     line: "#C9D8EA",
     panel: "",
     active: "#9FC7FF",
-    arrow: "#FFFFFF"
+    arrow: "#9FC7FF"
   },
   cards: [
     {
@@ -441,7 +441,7 @@ const STORE_KEY = "dsc_tiles_v2";   /* v2：加了区标题，旧键的数据要
 
 function normalize(data){
   const out = clone(data);
-  out.colors = Object.assign({ name: "#FFFFFF", title: "#0F294D", text: "#4A5F7D", link: "#287DFA", line: "#C9D8EA", panel: "", active: "#9FC7FF", arrow: "#FFFFFF" }, out.colors || {});
+  out.colors = Object.assign({ name: "#FFFFFF", title: "#0F294D", text: "#4A5F7D", link: "#287DFA", line: "#C9D8EA", panel: "", active: "#9FC7FF", arrow: "#9FC7FF" }, out.colors || {});
   out.title = out.title || "";
   out.subtitle = out.subtitle || "";
   if (out.align !== "center" && out.align !== "right") out.align = "left";
@@ -549,7 +549,7 @@ function applyTheme(src){
   sec.style.setProperty("--dsc-line", c.line || "#C9D8EA");
   sec.style.setProperty("--dsc-panel", c.panel || "transparent");
   sec.style.setProperty("--dsc-active", c.active || "#9FC7FF");
-  sec.style.setProperty("--dsc-arrow", c.arrow || "#FFFFFF");
+  sec.style.setProperty("--dsc-arrow", c.arrow || "#9FC7FF");
 }
 
 /* 导出时这个函数会被一起复制出去：静态页里点卡片就换面板内容，默认显示第一张。
